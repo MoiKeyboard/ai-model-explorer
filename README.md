@@ -9,6 +9,21 @@ A unified interface for exploring AWS Bedrock and local Ollama models with an AI
 - **Model Comparison**: Compare cloud vs local models with expert guidance
 - **Easy Setup**: One-command installation with Ollama integration
 
+## Prerequisites
+
+### AWS Bedrock Access
+To view AWS Bedrock models, you need:
+- AWS account with Bedrock access
+- AWS credentials configured (one of):
+  - AWS CLI: `aws configure`
+  - Environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+  - IAM role (if running on EC2)
+  - AWS profile in `~/.aws/credentials`
+
+### Ollama (Optional)
+- Ollama will be installed automatically via `run.sh`
+- Or install manually: `curl -fsSL https://ollama.ai/install.sh | sh`
+
 ## Quick Start
 
 ```bash
@@ -82,3 +97,16 @@ ollama pull qwen2.5:1.5b
 - **Context Aware**: Subject expert knows about your available models
 - **Real-time**: GUI updates instantly when models are added/removed
 - **Cloud Integration**: Direct AWS Bedrock API integration
+- **Fallback**: Works with Ollama-only if AWS credentials not available
+
+## Troubleshooting
+
+### No Bedrock Models Shown
+- Verify AWS credentials: `aws sts get-caller-identity`
+- Check Bedrock service availability in your region
+- Ensure IAM permissions for Bedrock access
+
+### No Ollama Models Shown
+- Check if Ollama is running: `ollama list`
+- Verify models in pvc folder: `ls pvc/`
+- Restart Ollama service: `ollama serve`
